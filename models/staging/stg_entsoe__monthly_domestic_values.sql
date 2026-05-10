@@ -1,4 +1,7 @@
 with raw_data as (
+    select * from {{ ref('raw_entsoe__monthly_domestic_values') }}
+), 
+renamed as (
     select 
         measureitem as measure_item,
         upper(list_aggregate(
@@ -11,20 +14,16 @@ with raw_data as (
             ), 
             'string_agg', ''
         )) as measure_itemid,
-        'PEPF' as category_id,
-        'PEPF' as category,
-        coalesce(fromareacode,fromcountrymapcode) as from_country_alpha2_code,
-        coalesce(toareacode,tocountrymapcode) as to_country_alpha2_code,
-        direction,
-        flag,
+        measureitemid as category_id,
+        category,
+        coalesce(area,country) as country_alpha2_code,
         make_date(cast(year as INT), cast(month as INT), 1) as report_date,
-        cast(createddatetime as date) as creation_date,
-        cast(ifnull(value,'0') as FLOAT) as value,
+        cast(creationdate as date) as creation_date,
         cast(ifnull(providedvalue,'0') as FLOAT) as amount,
-        cast(ifnull(avg_value,'0') as FLOAT) as avg_value,
+        source
 
-    from {{ ref('raw_physical_energy_power_flows') }}
+    from raw_data
 )
 
 select * 
-from raw_data
+from renamed

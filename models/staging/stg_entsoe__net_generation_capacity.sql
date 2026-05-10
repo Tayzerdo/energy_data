@@ -1,4 +1,7 @@
 with raw_data as (
+    select * from {{ ref('raw_entsoe__net_generation_capacity') }}
+),  
+renamed as (
     select 
         measureitem as measure_item,
         upper(list_aggregate(
@@ -16,9 +19,10 @@ with raw_data as (
         country as country_alpha2_code,
         make_date(cast(year as INT), 1, 1) as report_date,
         cast(creationdate as date) as creation_date,
-        cast(ifnull(providedvalue,'0') as FLOAT) as amount
-    from {{ ref('raw_net_generation_capacity') }}
+        cast(ifnull(providedvalue,'0') as FLOAT) as amount,
+        source
+    from raw_data
 )
 
 select * 
-from raw_data
+from renamed

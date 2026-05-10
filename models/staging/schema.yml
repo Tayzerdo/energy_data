@@ -12,31 +12,36 @@ models:
         data_tests:
           - unique
           - not_null
-  - name: stg_inventory_of_generation
+
+  - name: stg_entsoe__inventory_of_generation
     description: '{{ doc("inventory_of_generation") }}'
     columns:
       - name: country_alpha2_code
         data_tests:
           - not_null
-  - name: stg_inventory_of_transmission
+
+  - name: stg_entsoe__inventory_of_transmission
     description: '{{ doc("inventory_of_transmission") }}'
     columns:
       - name: country_alpha2_code
         data_tests:
           - not_null
-  - name: stg_monthly_domestic_values
+
+  - name: stg_entsoe__monthly_domestic_values
     description: '{{ doc("monthly_domestic_values") }}'
     columns:
       - name: country_alpha2_code
         data_tests:
           - not_null
-  - name: stg_net_generation_capacity
+
+  - name: stg_entsoe__net_generation_capacity
     description: '{{ doc("net_generation_capacity") }}'
     columns:
       - name: country_alpha2_code
         data_tests:
           - not_null
-  - name: stg_physical_energy_power_flows
+          
+  - name: stg_entsoe__physical_energy_power_flows
     description: '{{ doc("physical_energy_power_flows") }}'
     columns:
       - name: from_country_alpha2_code

@@ -13,7 +13,6 @@ This information is related to the entose data, for the field "MeasureItem", we 
 - Monthly Domestic Values, which is an aggregation per country, month and per energy type
 {% enddocs %}
 
-
 {% docs inventory_of_generation %}
 This information is related to the entose data, for the field "MeasureItem", we have
 - Monthly Domestic Values, which is an aggregation per country, month and per energy type
@@ -24,6 +23,28 @@ This information is related to the entose data, for the field "MeasureItem", we 
 - Monthly Domestic Values, which is an aggregation per country, month and per energy type
 {% enddocs %}
 
+
 {% docs country_codes %}
+This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
+{% enddocs %}
+
+
+{% docs carbon_intensity %}
+This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
+{% enddocs %}
+
+{% docs electricity_demand %}
+This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
+{% enddocs %}
+
+{% docs electricity_generation %}
+This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
+{% enddocs %}
+
+{% docs installed_capacity %}
+This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
+{% enddocs %}
+
+{% docs power_sector_emissions %}
 This information related to the Country names, country alpha-2 names, country alpha-3 names and region for each country
 {% enddocs %}

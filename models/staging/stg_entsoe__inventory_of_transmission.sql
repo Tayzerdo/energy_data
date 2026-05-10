@@ -1,4 +1,7 @@
 with raw_data as (
+    select * from {{ ref('raw_entsoe__inventory_of_transmission') }}
+),  
+renamed as (
     select 
         measureitem as measure_item,
         upper(list_aggregate(
@@ -36,9 +39,10 @@ with raw_data as (
         cast(ifnull(lengthofcircuits,'0') as FLOAT) as circuit_lenght,
         cast(ifnull(lengthofroutes,'0') as FLOAT) as routed_lenght,
         COALESCE(TRY_CAST(numberofunits AS INT), 0) unit_number,
-        COALESCE(TRY_CAST(providedvalue AS INT), 0) as amount
-    from {{ ref('raw_inventory_of_transmission') }}
+        COALESCE(TRY_CAST(providedvalue AS INT), 0) as amount,
+        source
+    from raw_data
 )
 
 select * 
-from raw_data
+from renamed

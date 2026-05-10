@@ -1,5 +1,5 @@
 with raw_data as (
-    select * from {{ source('external_data', 'country_codes')}}
+    select * from {{ source('static_data', 'country_codes')}}
 )
 
 select * 

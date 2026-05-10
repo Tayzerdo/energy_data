@@ -1,35 +1,64 @@
 version: 2
 
 sources:
- - name: external_data
+ - name: entsoe
    tables:
     - name: monthly_domestic_values
       description: '{{ doc("monthly_domestic_values") }}'
       meta:
-        external_location: "data/monthly_domestic_values.parquet"
+        external_location: "data/entsoe_data/monthly_domestic_values.parquet"
     
     - name: physical_energy_power_flows
       description: '{{ doc("physical_energy_power_flows") }}'
       meta:
-        external_location: "data/physical_energy_power_flows.parquet"
+        external_location: "data/entsoe_data/physical_energy_power_flows.parquet"
 
     - name: net_generation_capacity
       description: '{{ doc("net_generation_capacity") }}'
       meta:
-        external_location: "data/net_generation_capacity.parquet"
+        external_location: "data/entsoe_data/net_generation_capacity.parquet"
 
     - name: inventory_of_generation
       description: '{{ doc("inventory_of_generation") }}'
       meta:
-        external_location: "data/inventory_of_generation.parquet"
+        external_location: "data/entsoe_data/inventory_of_generation.parquet"
 
     - name: inventory_of_transmission
       description: '{{ doc("inventory_of_transmission") }}'
       meta:
-        external_location: "data/inventory_of_transmission.parquet"
-    
+        external_location: "data/entsoe_data/inventory_of_transmission.parquet"
+
+ - name: static_data
+   tables:
     - name: country_codes
       description: '{{ doc("country_codes") }}'
       meta:
         external_location: "data/country_codes.csv"
+
+ - name: ember
+   tables:
+    - name: carbon_intensity
+      description: '{{ doc("carbon_intensity") }}'
+      meta:
+        external_location: "data/ember_data/carbon_intensity.parquet"
+
+    - name: electricity_demand
+      description: '{{ doc("electricity_demand") }}'
+      meta:
+        external_location: "data/ember_data/electricity_demand.parquet"
+
+    - name: electricity_generation
+      description: '{{ doc("electricity_generation") }}'
+      meta:
+        external_location: "data/ember_data/electricity_generation.parquet"
+
+    - name: installed_capacity
+      description: '{{ doc("installed_capacity") }}'
+      meta:
+        external_location: "data/ember_data/installed_capacity.parquet"
+        
+    - name: power_sector_emissions
+      description: '{{ doc("power_sector_emissions") }}'
+      meta:
+        external_location: "data/ember_data/power_sector_emissions.parquet"
 

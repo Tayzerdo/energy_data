@@ -1,70 +1,94 @@
+import os
 import pandas as pd
 import requests
-import os
+from dotenv import load_dotenv
 
+# --- CONFIGURATION ---
+load_dotenv("api_key.env")
+DATA_DIR = "data"
+EMBER_API_KEY = os.getenv("EMBER_API_KEY")
 
-import pandas as pd
-import requests
-import os
+def save_to_parquet(df, file_name,project_folder, source):
+    """Handles consistent saving logic and adds the source column."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    
+    # Apply the source label passed from the main caller
+    df['source'] = source
+    
+    # Standardize column names
+    df.columns = [str(col).replace(" ", "_").lower() for col in df.columns]
+    
+    file_path = os.path.join(DATA_DIR, f"{project_folder}/{file_name}.parquet")
+    df.to_parquet(file_path, engine='pyarrow', index=False)
+    print(f"--- Saved {file_name} (Source: {source}) ---")
 
-def get_entsoe_data(file_name):
-    """
-    Downloads monthly domestic power statistics from ENTSO-E for 2020-2025
-    and saves them into a consolidated Parquet file.
-    """
+def get_entsoe_data(file_name, source):
+    """Generic ENTSO-E fetcher using source from caller."""
     years = range(2020, 2026)
     base_url = "https://www.entsoe.eu/publications/data/power-stats/{year}/{file_name}_{year}.xlsx"
-    
     all_data = []
 
     for year in years:
         url = base_url.format(year=year, file_name=file_name)
-        print(f"Attempting to fetch data for {file_name} - {year}...")
-        
         try:
-            # We use a stream to handle the download gracefully
-            response = requests.get(url, timeout=15)
-            
+            headers = {"User-Agent": "Mozilla/5.0"}
+            response = requests.get(url, headers=headers, timeout=15)
             if response.status_code == 200:
-                # Read Excel directly from the response content in memory
-                # Note: 'openpyxl' engine is required: pip install openpyxl
+                # Convert everything to string as requested
                 df = pd.read_excel(response.content).astype(str)
-
+                df['data_year'] = str(year)
                 all_data.append(df)
-                print(f"Successfully processed {year}")
-            else:
-                print(f"Skipping {year}: Server returned status {response.status_code}")
-                
+                print(f"  [OK] {file_name} {year}")
         except Exception as e:
-            print(f"Error retrieving data for {year}: {e}")
+            print(f"  [Error] {year}: {e}")
 
-        print("""
-
-                """)
-
-    # Combine and save
     if all_data:
         combined_df = pd.concat(all_data, ignore_index=True)
-        
-        # Clean up column names (Parquet prefers strings without spaces/special chars)
-        combined_df.columns = [str(col).replace(" ", "_").lower() for col in combined_df.columns]
-        
-        file_path = f"data/{file_name}.parquet"
-        combined_df.to_parquet(file_path, engine='pyarrow', index=False)
-        print("-" * 30)
-        print(f"Success! Saved {len(combined_df)} rows to {file_path}")
-    else:
-        print("No data was collected.")
+        save_to_parquet(combined_df, file_name, source)
+
+def get_ember_data(file_name,project_folder, source):
+    """Generic Ember fetcher using source from caller."""
+    if not EMBER_API_KEY:
+        print("API Key missing")
+        return
+
+    query_url = (
+            f"https://api.ember-energy.org/v1/{file_name}/monthly?"
+            f"start_date=2020-01&api_key={EMBER_API_KEY}"
+        )
+    
+    try:
+        response = requests.get(query_url, timeout=30)
+        if response.status_code == 200:
+            df = pd.DataFrame(response.json()['data']).astype(str)
+            file_name = file_name.replace("-", "_")
+            save_to_parquet(df, file_name, project_folder, source)
+    except Exception as e:
+        print(f"Ember Error: {e}")
+    
+    
 
 if __name__ == "__main__":
-    # Create the directory if it doesn't exist
-    os.makedirs('data', exist_ok=True)
-    get_entsoe_data("monthly_domestic_values")
-
-    get_entsoe_data("physical_energy_power_flows")
+    # --- 1. Fetch ENTSO-E Data ---
+    entsoe_tasks = [
+        "monthly_domestic_values",
+        "physical_energy_power_flows",
+        "net_generation_capacity",
+        "inventory_of_generation",
+        "inventory_of_transmission"
+    ]
     
-    get_entsoe_data("net_generation_capacity")
-    
-    get_entsoe_data("inventory_of_generation")
+    #for task in entsoe_tasks:
+    #    get_entsoe_data(task, project_folder="entsoe_data", source="ENTSO-E")
 
-    get_entsoe_data("inventory_of_transmission")
+    # --- 2. Fetch Ember Data ---
+    ember_tasks = [
+        "carbon-intensity",
+        "electricity-demand",
+        "power-sector-emissions",
+        "electricity-generation",
+        "installed-capacity"
+    ]
+    
+    for task in ember_tasks:
+        get_ember_data(task, project_folder="ember_data", source="Ember")
