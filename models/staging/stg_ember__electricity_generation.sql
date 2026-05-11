@@ -4,14 +4,18 @@ with raw_data as (
 
 renamed as (
     select
-        entity_code AS country_alpha2_code,
+        entity_code as country_alpha3_code,
         date as report_date,
-        series, 
-        generation_twh AS amount,
+        series as category, 
+        generation_twh as amount,
+        'generation_twh' as unit,
         share_of_generation_pct,
         source
 
     from raw_data
+    where 
+        entity_code is not null
+        and is_aggregate_series = FALSE
 )
 
 select * from renamed

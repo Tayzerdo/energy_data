@@ -42,11 +42,6 @@ sources:
       meta:
         external_location: "data/ember_data/carbon_intensity.parquet"
 
-    - name: electricity_demand
-      description: '{{ doc("electricity_demand") }}'
-      meta:
-        external_location: "data/ember_data/electricity_demand.parquet"
-
     - name: electricity_generation
       description: '{{ doc("electricity_generation") }}'
       meta:

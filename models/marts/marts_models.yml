@@ -7,7 +7,7 @@ models:
         tests:
           - relationships:
               arguments:
-                to: ref('dim_measure_items')
+                to: ref('dim_entsoe__measure_items')
                 field: category_id
       - name: country_alpha2_code
         tests:

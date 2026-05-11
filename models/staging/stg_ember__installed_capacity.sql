@@ -4,14 +4,16 @@ with raw_data as (
 
 renamed as (
     select
-        entity_code AS country_alpha2_code,
+        entity_code AS country_alpha3_code,
         date as report_date,
-        series, 
+        series as category, 
         capacity_gw AS amount,
+        'capacity_gw' as unit,
         capacity_w_per_capita,
         source
 
     from raw_data
+    where entity_code is not null
 )
 
 select * from renamed

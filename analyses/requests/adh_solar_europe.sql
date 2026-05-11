@@ -4,7 +4,7 @@ with monthly_domestic_values as (
 ),
 measure_items as (
     select *
-    from {{ ref('dim_measure_items') }}
+    from {{ ref('dim_entsoe__measure_items') }}
     where category = 'Solar'
 ),
 country_codes as (

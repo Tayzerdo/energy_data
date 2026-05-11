@@ -84,7 +84,6 @@ if __name__ == "__main__":
     # --- 2. Fetch Ember Data ---
     ember_tasks = [
         "carbon-intensity",
-        "electricity-demand",
         "power-sector-emissions",
         "electricity-generation",
         "installed-capacity"

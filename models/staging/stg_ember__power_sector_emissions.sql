@@ -8,6 +8,7 @@ renamed as (
         date as report_date,
         series, 
         emissions_mtco2 AS amount,
+        'emissions_mtco2' as unit,
         share_of_emissions_pct,
         source
 
