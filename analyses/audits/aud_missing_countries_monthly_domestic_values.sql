@@ -4,7 +4,7 @@ select
     count(*) as record_count,
     min(fct.report_date) as first_seen,
     max(fct.report_date) as last_seen
-from {{ ref('fct_monthly_domestic_values') }} as fct
+from {{ ref('fct_entsoe__measures') }} as fct
 left join {{ ref('dim_country_codes') }} as dim
     on fct.country_alpha2_code = dim.country_alpha2_code
 where dim.country_alpha2_code is null

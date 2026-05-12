@@ -1,13 +1,13 @@
 version: 2
 
 models:
-  - name: fct_monthly_domestic_values
+  - name: fct_entsoe__measures
     columns:
       - name: category_id
         tests:
           - relationships:
               arguments:
-                to: ref('dim_entsoe__measure_items')
+                to: ref('dim_entsoe__hierarchy')
                 field: category_id
       - name: country_alpha2_code
         tests:

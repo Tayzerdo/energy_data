@@ -6,6 +6,7 @@ renamed as (
     select
         entity_code AS country_alpha3_code,
         date as report_date,
+        'IC' as measureID,
         series as category, 
         capacity_gw AS amount,
         'capacity_gw' as unit,
@@ -14,6 +15,7 @@ renamed as (
 
     from raw_data
     where entity_code is not null
+        and is_aggregate_series = FALSE
 )
 
 select * from renamed

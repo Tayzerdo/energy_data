@@ -6,6 +6,7 @@ renamed as (
     select
         entity_code as country_alpha3_code,
         date as report_date,
+        'EG' as measureID,
         series as category, 
         generation_twh as amount,
         'generation_twh' as unit,
