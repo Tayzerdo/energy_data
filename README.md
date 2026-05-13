@@ -48,11 +48,11 @@ Ember API: Automated REST API calls for high-resolution climate data.
 
 🚀 Key Transformations
 
-    - Unified Date Logic: Harmonizing monthly snapshots from ENTSO-E with Ember's temporal resolutions.
+  - Unified Date Logic: Harmonizing monthly snapshots from ENTSO-E with Ember's temporal resolutions.
 
-    - Standardized Categorization: Aligning fuel types (e.g., "Fossil Gas" vs "Natural Gas") across different data providers.
+  - Standardized Categorization: Aligning fuel types (e.g., "Fossil Gas" vs "Natural Gas") across different data providers.
 
-    - Utilization Modeling: Joining Net Capacity with Actual Generation to calculate real-time asset efficiency.
+  - Utilization Modeling: Joining Net Capacity with Actual Generation to calculate real-time asset efficiency.
 
   
 
