@@ -1,46 +1,58 @@
-⚡ ENTSO-E Power Statistics ETL
+🌍 European Energy Data Hub (EEDH)
 
-A modern data engineering project building a robust ETL pipeline to extract, transform, and model European power system data.
+A Unified ETL Pipeline for Power Statistics, Emissions, and Grid Infrastructure
 
-
+This project implements a robust, modular data stack to extract, transform, and model multi-source energy data. By combining ENTSO-E (Physical Grid Operations) and Ember (Climate & Sustainability Metrics), this platform provides a comprehensive view of Europe’s transition to a decarbonized power sector.
 
 🏗️ Project Architecture
 
-This project implements a modular data stack:
+The pipeline follows a modern Medallion-style Architecture powered by dbt and DuckDB:
 
-- Extraction (Python): Custom scripts to fetch data [ENTSO-E Power Statistics](https://www.entsoe.eu/data/power-stats/).
+Extraction (Python):
 
-- Storage: Data is stored locally in .parquet (high-performance) and .xlsx formats.
+ENTSO-E: Custom scrapers for Power Statistics (Parquet/XLSX).
 
-- Orchestration & Transformation (dbt):
+Ember API: Automated REST API calls for high-resolution climate data.
 
-    - raw: Initial landing of source data.
+Storage: High-performance local storage using DuckDB and Parquet for sub-second analytical queries.
 
-    - stg (Staging): Column renaming, casting types, and handling mixed date formats.
+Transformation (dbt):
 
-    - int (Intermediate): Ephemeral models for complex logic joins.
+raw: Direct source mirrors.
 
-    - marts (Datamarts): Final Star Schema (Facts and Dimensions) optimized for BI and Data Science.
+stg (Staging): Atomic cleaning (casting, renaming, handling mixed date formats).
 
-    - analyses: focused on audits (for data quality purposes) and requests (ad-hoc requests)
+int (Intermediate): Complex logic joins (e.g., merging capacity with actual production).
 
+marts (Datamarts): Final Star Schema with Fact and Dimension tables for BI.
 
+analyses: Ad-hoc SQL requests and Data Quality Audits.
 
 📊 Data Catalog
 
-The pipeline processes five core datasets to provide a 360-degree view of the European grid:
+1. Grid Operations (Source: ENTSO-E)
 
-1. Actual Generation & Consumption
-- Monthly Domestic Values: Tracks actual energy production output across fuel types (Wind, Solar, Nuclear, etc.) per country.
+Generation & Flows: Actual monthly production and cross-border physical power exchanges (Imports/Exports).
 
-- Physical Energy & Power Flows: Documents cross-border electricity exchanges (imports/exports) between interconnected countries.
+Infrastructure: Yearly inventory of physical transmission assets (lines/circuit lengths) and generation units.
 
-2. Infrastructure & Capacity
-- Net Generating Capacity: Represents the maximum theoretical output (MW) energy assets can deliver to the grid.
+Generating Capacity: Maximum net output (MW) categorized by fuel technology.
 
-- Inventory of Generation: A detailed yearly breakdown of physical generation units and capacities aggregated by country.
+2. Climate & Emissions (Source: Ember)
 
-- Inventory of Transmission: Catalogs the physical grid assets, including circuit and route lengths across different voltage levels.
+Carbon Metrics: Monthly/Yearly Carbon Intensity ($gCO_2/kWh$) and total power sector emissions ($mtCO_2$).
+
+Market Demand: Monthly/Yearly electricity demand trends.
+
+Sustainability: Installed capacity and generation profiles across the European power sector.
+
+🚀 Key Transformations
+
+Unified Date Logic: Harmonizing monthly snapshots from ENTSO-E with Ember's temporal resolutions.
+
+Standardized Categorization: Aligning fuel types (e.g., "Fossil Gas" vs "Natural Gas") across different data providers.
+
+Utilization Modeling: Joining Net Capacity with Actual Generation to calculate real-time asset efficiency.
 
   
 
