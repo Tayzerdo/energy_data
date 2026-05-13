@@ -44,5 +44,6 @@ The pipeline processes five core datasets to provide a 360-degree view of the Eu
 
   
 
-<img width="1388" height="484" alt="Screenshot 2026-05-10 at 22 46 06" src="https://github.com/user-attachments/assets/d6a91902-0f6d-4ab0-83cb-6dde0fea74e4" />
+<img width="1382" height="604" alt="Screenshot 2026-05-13 at 21 03 47" src="https://github.com/user-attachments/assets/6be75e88-ff57-47c6-8fa9-350e154725c4" />
+
 
