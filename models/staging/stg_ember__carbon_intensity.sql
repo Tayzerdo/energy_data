@@ -6,7 +6,7 @@ renamed as (
     select
         entity_code AS country_alpha3_code,
         date as report_date,
-        'CI' as measureID,
+        'CI' as measure_id,
         'Carbon intensity' as category, 
         emissions_intensity_gco2_per_kwh AS amount,
         'gco2_per_kwh' as unit,

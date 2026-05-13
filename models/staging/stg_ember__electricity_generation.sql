@@ -6,11 +6,11 @@ renamed as (
     select
         entity_code as country_alpha3_code,
         date as report_date,
-        'EG' as measureID,
+        'EG' as measure_id,
         series as category, 
         generation_twh as amount,
         'generation_twh' as unit,
-        share_of_generation_pct,
+        share_of_generation_pct as share_of_pct,
         source
 
     from raw_data

@@ -1,5 +1,5 @@
 with source as (
-    select * from {{ ref('ember_generation_hierarchy') }}
+    select * from {{ ref('raw_ember__generation_hierarchy') }}
 ),
 
 renamed as (

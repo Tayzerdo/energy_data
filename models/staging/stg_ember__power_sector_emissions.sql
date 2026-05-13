@@ -4,13 +4,13 @@ with raw_data as (
 
 renamed as (
     select
-        entity_code AS country_alpha2_code,
+        entity_code AS country_alpha3_code,
         date as report_date,
-        'PSE' as measureID,
+        'PSE' as measure_id,
         series as category, 
         emissions_mtco2 AS amount,
         'emissions_mtco2' as unit,
-        share_of_emissions_pct,
+        share_of_emissions_pct as share_of_pct,
         source
 
     from raw_data

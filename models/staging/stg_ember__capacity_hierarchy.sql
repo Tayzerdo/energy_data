@@ -1,5 +1,5 @@
 with source as (
-    select * from {{ ref('ember_capacity_hierarchy') }}
+    select * from {{ ref('raw_ember__capacity_hierarchy') }}
 ),
 
 renamed as (
