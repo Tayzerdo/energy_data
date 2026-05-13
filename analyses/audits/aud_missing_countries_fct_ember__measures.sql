@@ -1,0 +1,12 @@
+-- analyses/audit/aud_missing_country_references.sql
+select 
+    fct.country_alpha3_code,
+    count(*) as record_count,
+    min(fct.report_date) as first_seen,
+    max(fct.report_date) as last_seen
+from {{ ref('fct_ember__measures') }} as fct
+left join {{ ref('dim_country_codes') }} as dim
+    on fct.country_alpha3_code = dim.country_alpha3_code
+where dim.country_alpha3_code is null
+group by 1
+order by record_count desc
